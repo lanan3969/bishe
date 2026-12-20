@@ -1,0 +1,4 @@
+const {chromium}=require(process.env.D+'/node/node_modules/playwright'),assert=require('assert')
+;(async()=>{let b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage({viewport:{width:985,height:640}});await p.goto(require('url').pathToFileURL(require('path').resolve('../../pre2/合拍_离线原型.html')).href)
+let click=id=>p.click('#'+id),out=()=>p.innerText('#out')
+await click('tap');await p.hover('#hold');await p.mouse.down();await p.waitForTimeout(230);await p.mouse.up();console.log(await p.innerText('#log'));await click('done');await click('play');await click('stop');await p.waitForTimeout(800);assert.equal(await out(),'已停止');await click('reset');await click('sample');await click('play');await p.waitForTimeout(1750);console.log(await out());await p.screenshot({path:'demo.png'});await p.waitForTimeout(1200);assert.match(await out(),/回放结束/);await b.close()})().catch(e=>{console.error(e);process.exit(1)})

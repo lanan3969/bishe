@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>合拍 · 节奏回放</title>
+<style>body{margin:5% auto;width:90%;max-width:910px;color:#392b23;font:22px 'Microsoft YaHei',sans-serif;background:#faf6ed}h1{font-size:40px}small{font-size:19px;color:#88512e}button{background:#84421f;color:white;padding:16px 23px;margin:6px;border:none;border-radius:15px;font:inherit;cursor:pointer;user-select:none;touch-action:none}button:disabled{opacity:.45}#out{margin:24px 0;padding:38px 12px;text-align:center;background:#ede1ce;border-radius:24px;font-size:38px;font-weight:bold}#out.on,button:active{background:#206957;color:white}#log{line-height:2}b{display:inline-block;margin-right:24px}#stop{background:#932f28}#reset,#sample{color:#54391d;background:#ebddc7}</style>
+<h1>合拍　<small>开开的节奏回放实验</small></h1>
+<div id=out aria-live=polite>拍一拍，或按住捏爪</div>
+<button id=tap>拍背</button><button id=hold>捏爪（按住）</button><button id=done>交给同伴</button><button id=sample>载入示例</button><p>
+<button id=play>准备好了，回放</button><button id=stop>停止</button><button id=reset>清空本轮</button>
+<button id=later>先看看</button><button id=skip>跳过</button><h3>动作记录</h3><div id=log></div><hr><small>数字模拟。拍背显示为短点，捏爪按住多久就显示多久。离开页面会停止回放。刷新后记录清空。</small>
+<script>
+const $=x=>document.getElementById(x),o=$('out'),now=()=>Math.round(performance.now())
+let a=[],state='rec',base,pending,timers=[]
+function draw(t,on=false){o.textContent=t;o.classList.toggle('on',on)
+for(let b of ['tap','hold','done'])$(b).disabled=state!='rec'||(b!='hold'&&pending!=null)||(b=='done'&&!a.length)
+$('play').disabled=state!='wait';$('sample').disabled=state=='run'||pending!=null
+$('log').innerHTML=a.map(([k,s,d],i)=>'<b style="color:'+(on&&t.startsWith((i+1)+' /')?'#206957':'#784524')+'">'+(i+1)+'　'+k+'　'+s+' ms 起'+(k=='捏'?'，持续 '+d+' ms':'')+'</b>').join('')||'还没有动作'}
+function add(k,s,d){if(!a.length)base=s;a.push([k,s-base,d]);draw('已记录 '+a.length+' 个动作')}
+$('tap').onclick=()=>add('拍',now(),130)
+let h=$('hold');h.oncontextmenu=e=>e.preventDefault()
+h.onpointerdown=e=>{if(state=='rec'&&pending==null&&e.isPrimary){h.setPointerCapture(e.pointerId);pending=now();draw('捏住中…',true)}}
+h.onpointerup=e=>{if(pending!=null&&e.isPrimary){let s=pending;pending=null;add('捏',s,now()-s)}}
+h.onpointercancel=()=>{pending=null;draw('本次捏爪已取消')}
+$('done').onclick=()=>{state='wait';draw('等待同伴准备')}
+$('sample').onclick=()=>{a=[['拍',0,130],['拍',500,130],['捏',1500,1200]];state='wait';draw('等待同伴准备')}
+function cancel(){timers.forEach(clearTimeout);timers=[];pending=null}
+$('stop').onclick=()=>{cancel();state=a.length?'wait':'rec';draw('已停止')}
+$('reset').onclick=()=>{cancel();a=[];state='rec';draw('拍一拍，或按住捏爪')}
+$('play').onclick=()=>{state='run';draw('开始回放');a.forEach(([k,s,d],i)=>{let last=i==a.length-1
+timers.push(setTimeout(()=>draw((i+1)+' / '+a.length+'　'+(k=='拍'?'轻点':'软垫鼓起'),true),s),setTimeout(()=>{if(last)state='wait';draw(last?'回放结束，可以回应或跳过':'停顿')},last?s+d:Math.min(s+d,a[i+1][1])))})}
+window.onblur=()=>{if(state=='run'||pending!=null)$('stop').click()};$('reset').click()
+$('later').onclick=()=>{cancel();state=a.length?'wait':'rec';draw('先在旁边看，想接时再回放')}
+$('skip').onclick=()=>{$('reset').click();draw('已跳过，本轮结束')}
+</script>
+
+
+

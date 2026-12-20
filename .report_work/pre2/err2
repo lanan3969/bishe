@@ -1,0 +1,17 @@
+node:internal/fs/promises:1119
+  return await PromisePrototypeThen(
+         ^
+
+Error: EPERM: operation not permitted, link 'C:\Users\lanan\Desktop\毕设\pre2\.合拍_第二次开题汇报.pptx.000bb10a-edef-4165-96e1-5ac346fb9868.validated' -> 'C:\Users\lanan\Desktop\毕设\pre2\合拍_第二次开题汇报.pptx'
+    at async Object.link (node:internal/fs/promises:1119:10)
+    at async finalizePresentationFile (file:///C:/Users/lanan/.codex/plugins/cache/openai-primary-runtime/presentations/26.1218.11356/skills/presentations/container_tools/artifact_tool_utils.mjs:1240:5)
+    at async finalizePresentation (file:///C:/Users/lanan/.codex/plugins/cache/openai-primary-runtime/presentations/26.1218.11356/skills/presentations/container_tools/artifact_tool_utils.mjs:940:12)
+    at async file:///C:/Users/lanan/Desktop/%E6%AF%95%E8%AE%BE/.report_work/pre2/deck.mjs:51:1 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'link',
+  path: 'C:\\Users\\lanan\\Desktop\\毕设\\pre2\\.合拍_第二次开题汇报.pptx.000bb10a-edef-4165-96e1-5ac346fb9868.validated',
+  dest: 'C:\\Users\\lanan\\Desktop\\毕设\\pre2\\合拍_第二次开题汇报.pptx'
+}
+
+Node.js v24.19.0

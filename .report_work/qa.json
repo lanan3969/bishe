@@ -1,0 +1,10 @@
+{
+  "pages": 8,
+  "images": 4,
+  "tables": 1,
+  "references": 6,
+  "visual_review": "All 8 final page PNGs inspected. Diagrams complete; no clipping, overlap or missing glyphs.",
+  "renderer": "Microsoft Word PDF export and bundled Poppler after canonical renderer reported missing LibreOffice.",
+  "original_reference_preserved": true,
+  "bytes": 293564
+}
